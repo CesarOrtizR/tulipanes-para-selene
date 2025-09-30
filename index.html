@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Para mi Selene ❤️</title>
+    <style>
+        :root {
+            /* Definición de colores base para los tulipanes */
+            --tulip-color-1: #ff6f91; /* Rosa - Aniversario */
+            --tulip-color-2: #ffc107; /* Amarillo - Sol/Alegría */
+            --tulip-color-3: #9c27b0; /* Morado - Asamblea */
+            --tulip-color-4: #e53935; /* Rojo - Pasión/Amor */
+            --tulip-color-5: #fb8c00; /* Naranja - Energía */
+            --tulip-color-6: #e0e0e0; /* Blanco - Paz/Calma */
+        }
+        
+        body {
+            background-color: #1a1a2e;
+            color: white;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* Contenedor de la animación (ocupa toda la pantalla) */
+        .tulip-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        /* Estilo base del Tulipán CSS */
+        .tulip {
+            position: absolute;
+            width: 50px;
+            height: 80px;
+            bottom: -150px;
+            opacity: 0;
+            animation: emerge 4s forwards;
+            filter: drop-shadow(0 0 5px rgba(255, 105, 135, 0.5));
+        }
+
+        /* Tallo */
+        .tulip::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 70px;
+            background-color: #388e3c;
+            border-radius: 2px 2px 0 0;
+        }
+
+        /* Flor */
+        .tulip::after {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 5px;
+            width: 40px;
+            height: 40px;
+            background-color: var(--tulip-color);
+            border-radius: 50% 50% 0 0;
+            clip-path: polygon(50% 0%, 100% 25%, 80% 100%, 20% 100%, 0% 25%);
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        /* ------------------------------------- */
+        /* ANIMACIÓN DE EMERGENCIA */
+        /* ------------------------------------- */
+        @keyframes emerge {
+            0% {
+                opacity: 0;
+                transform: scale(0.5) translateY(0) rotate(0deg);
+            }
+            50% { 
+                opacity: 1;
+                transform: scale(1) translateY(-100px) rotate(calc(var(--rand-deg) * 1deg));
+            }
+            100% { 
+                opacity: 1;
+                bottom: 20px;
+                transform: scale(1) rotate(calc(var(--rand-deg) * 1deg));
+            }
+        }
+
+        /* ------------------------------------- */
+        /* CONTENEDOR CENTRAL DEL MENSAJE Y BOTÓN */
+        /* ------------------------------------- */
+        .central-content {
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            opacity: 0;
+            animation: fadeInMessage 1s forwards;
+            animation-delay: 5s; /* Aparece después de que los tulipanes se asientan */
+            background: rgba(26, 26, 46, 0.7);
+            padding: 20px 40px;
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(255, 105, 135, 0.5);
+        }
+
+        .message {
+            font-size: 3em;
+            font-weight: bold;
+            color: #ff6f91;
+            text-shadow: 0 0 15px #ff6f91;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        @keyframes fadeInMessage {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ------------------------------------- */
+        /* ESTILO DEL BOTÓN */
+        /* ------------------------------------- */
+        #surpriseBtn {
+            background: #388e3c; /* Color verde del tallo, como un botoncito de la planta */
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 1.2em;
+            cursor: pointer;
+            transition: background 0.3s ease, transform 0.1s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            font-weight: bold;
+        }
+        #surpriseBtn:hover {
+            background: #2e7d32;
+            transform: translateY(-2px);
+        }
+
+        /* ------------------------------------- */
+        /* ESTILO DE LA FOTO SORPRESA */
+        /* ------------------------------------- */
+        #photoContainer {
+            margin-top: 30px;
+            display: none; /* Empieza oculto */
+            flex-direction: column;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+        #photoContainer.show {
+            display: flex;
+            opacity: 1;
+        }
+        #photoContainer img {
+            max-width: 100%;
+            height: auto;
+            max-height: 40vh; /* Limita el tamaño de la foto */
+            border-radius: 10px;
+            border: 4px solid #ff6f91;
+            box-shadow: 0 0 15px rgba(255, 105, 135, 0.9);
+        }
+        #photoContainer p {
+            color: #ffc107; /* Amarillo brillante para el mensaje de guapetona */
+            font-size: 1.5em;
+            font-weight: 700;
+            margin-top: 15px;
+            text-shadow: 0 0 5px rgba(0, 0, 0, 0.8);
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="tulip-container" id="tulipContainer">
+    </div>
+
+    <div class="central-content">
+        <h1 class="message">Te amo Selene ❤️</h1>
+        <button id="surpriseBtn">¡Descubre el Secreto!</button>
+
+        <div id="photoContainer">
+            <img src="guapetona.jpg" alt="La foto de la guapetona" />
+            <p>¡La mas Guapetona, recuerda que solo eres mia y solo mia! 🥰</p>
+        </div>
+    </div>
+
+    <script>
+        const TULIP_COUNT = 15;
+        const container = document.getElementById('tulipContainer');
+        
+        // Colores que definiste en CSS
+        const colors = [
+            'var(--tulip-color-1)', 'var(--tulip-color-2)', 'var(--tulip-color-3)',
+            'var(--tulip-color-4)', 'var(--tulip-color-5)', 'var(--tulip-color-6)'
+        ];
+
+        // --- Generación de tulipanes ---
+        for (let i = 0; i < TULIP_COUNT; i++) {
+            const tulip = document.createElement('div');
+            tulip.classList.add('tulip');
+
+            const randomLeft = Math.random() * 90;
+            tulip.style.left = `${randomLeft}vw`;
+
+            const randomColor = colors[Math.floor(Math.random() * colors.length)];
+            tulip.style.setProperty('--tulip-color', randomColor);
+
+            const randomDegree = Math.random() * 40 - 20;
+            tulip.style.setProperty('--rand-deg', randomDegree);
+
+            const randomDelay = i * 0.25;
+            tulip.style.animationDelay = `${randomDelay}s`;
+
+            container.appendChild(tulip);
+        }
+
+        // --- Funcionalidad del Botón Sorpresa ---
+        const surpriseBtn = document.getElementById('surpriseBtn');
+        const photoContainer = document.getElementById('photoContainer');
+
+        surpriseBtn.addEventListener('click', () => {
+            // Muestra el contenedor de la foto
+            photoContainer.classList.add('show');
+            
+            // Opcional: Desactiva el botón después del primer clic
+            surpriseBtn.textContent = '¡Gracias por hacer clic! 😊';
+            surpriseBtn.disabled = true;
+        });
+        
+    </script>
+
+</body>
+</html>
